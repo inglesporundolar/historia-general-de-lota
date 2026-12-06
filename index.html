@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Historia General de Lota</title>
+<meta name="description" content="La crónica total de la primera ciudad industrial de Chile: 56 volúmenes y doce años de investigación en fuentes primarias sobre Lota, su carbón y su gente. Por Franco Martínez Muñoz.">
+<meta property="og:title" content="Historia General de Lota">
+<meta property="og:description" content="La historia completa de Lota, la primera ciudad industrial de Chile: el carbón, los Cousiño, Chivilingo y su gente. 56 volúmenes, ~9.800 personas documentadas.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d5b54'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' font-weight='900' fill='%23f5f1e8' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#f5f1e8; --surface:#fbf8f1; --ink:#211d18; --muted:#6c6356;
+    --accent:#1d5b54; --accent2:#9a6b1f; --line:rgba(33,29,24,.13); --soft:rgba(33,29,24,.045);
+    --e1:#6a7f8c; --e2:#9a6b1f; --e3:#1d5b54; --e4:#8a5a3c; --e5:#7a6a2e; --e6:#6b4a52;
+    --ok:#1d5b54; --err:#9a2f24;
+    --display:'Fraunces',Georgia,'Times New Roman',serif;
+    --body:'Spectral',Georgia,serif;
+    --label:'Barlow Condensed','Arial Narrow',sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --paper:#15171a; --surface:#1e2125; --ink:#ece6da; --muted:#9aa0a6;
+    --accent:#64b7aa; --accent2:#d2a658; --line:rgba(236,230,218,.15); --soft:rgba(236,230,218,.05);
+    --e1:#8ea7b6; --e2:#d2a658; --e3:#64b7aa; --e4:#c9906c; --e5:#c0ab5a; --e6:#b58494;
+    --ok:#64b7aa; --err:#e08b7f; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --paper:#15171a; --surface:#1e2125; --ink:#ece6da; --muted:#9aa0a6;
+    --accent:#64b7aa; --accent2:#d2a658; --line:rgba(236,230,218,.15); --soft:rgba(236,230,218,.05);
+    --e1:#8ea7b6; --e2:#d2a658; --e3:#64b7aa; --e4:#c9906c; --e5:#c0ab5a; --e6:#b58494;
+    --ok:#64b7aa; --err:#e08b7f; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.68;-webkit-font-smoothing:antialiased}
+  img{max-width:100%}
+  .wrap{max-width:1120px;margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left,0px)) max(22px,env(safe-area-inset-right,0px))}
+  .narrow{max-width:760px}
+  h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08;font-weight:600;letter-spacing:-.012em}
+  p{margin:0 0 1rem}
+  a{color:var(--accent);text-underline-offset:3px}
+  .eyebrow{font-family:var(--label);text-transform:uppercase;letter-spacing:.24em;font-size:.82rem;font-weight:600;color:var(--accent2)}
+  hr.rule{width:58px;height:2px;background:var(--accent);border:0;margin:.9rem 0 1.5rem}
+  .section-h{font-size:clamp(1.7rem,4vw,2.6rem);margin:.55rem 0 0}
+  section{padding-block:clamp(3rem,7vh,5rem)}
+  .band{background:var(--surface);border-block:1px solid var(--line)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:1.2rem;height:58px}
+  .brand{font-family:var(--display);font-weight:900;letter-spacing:-.02em;font-size:1.1rem;display:flex;align-items:center;gap:.55rem;white-space:nowrap;color:var(--ink);text-decoration:none}
+  .brand .mono{width:30px;height:30px;border-radius:4px;background:var(--accent);color:#f5f1e8;display:grid;place-items:center;font-size:.88rem;font-weight:900;letter-spacing:-.04em}
+  .navlinks{margin-left:auto;display:flex;gap:1.3rem;overflow-x:auto;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{font-family:var(--label);text-transform:uppercase;letter-spacing:.11em;font-size:.86rem;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap;padding:.2rem 0;border-bottom:2px solid transparent}
+  .navlinks a:hover{color:var(--ink);border-color:var(--accent)}
+  .themebtn{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+  .themebtn:hover{color:var(--ink);border-color:var(--accent)}
+
+  .hero .wrap{padding-block:clamp(2.8rem,7vh,4.5rem)}
+  .hero .kicker{font-family:var(--label);text-transform:uppercase;letter-spacing:.26em;font-size:.86rem;color:var(--accent2);font-weight:600}
+  .hero h1{font-weight:900;font-size:clamp(2.7rem,8.4vw,5.6rem);letter-spacing:-.028em;margin:1rem 0 0}
+  .hero .it{display:block;font-weight:400;font-style:italic;font-size:clamp(1.15rem,3vw,1.9rem);color:var(--accent);margin-top:.5rem;letter-spacing:-.01em}
+  .hero .thesis{max-width:52ch;font-size:clamp(1.12rem,2.2vw,1.35rem);color:var(--muted);margin-top:1.5rem}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--label);text-transform:uppercase;letter-spacing:.11em;font-weight:600;font-size:.92rem;padding:.78em 1.4em;border-radius:3px;text-decoration:none;cursor:pointer;border:1.5px solid var(--accent);background:transparent;color:var(--accent);transition:transform .15s,background .15s,color .15s}
+  .btn.primary{background:var(--accent);color:#f5f1e8}
+  .btn.primary:hover{transform:translateY(-2px)}
+  .btn.ghost:hover{background:var(--soft)}
+  .btn:disabled{opacity:.6;cursor:default;transform:none}
+
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);padding-block:0}
+  .stat{background:var(--surface);padding:1.7rem 1rem;text-align:center}
+  .stat .n{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+  .stat .l{font-family:var(--label);text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;color:var(--muted);margin-top:.55rem;font-weight:600}
+
+  .lead{font-size:clamp(1.22rem,2.5vw,1.55rem);line-height:1.5;font-family:var(--display);font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+  .demo-tag{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;font-weight:600;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:.22em .8em;background:var(--soft)}
+
+  .shelf{margin-top:1.8rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.6rem 1.3rem 1.2rem}
+  .shelf-row{display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap;padding-bottom:1rem;border-bottom:3px solid var(--accent2);min-height:140px}
+  .spine{flex:1 0 13px;max-width:26px;border-radius:2px 2px 0 0;cursor:pointer;color:#fff;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:flex-start;justify-content:center;font-family:var(--label);font-size:.6rem;font-weight:700;letter-spacing:.04em;padding:5px 0 0;border:0;transition:transform .12s}
+  .spine:hover,.spine:focus-visible{transform:translateY(-7px)}
+  .spine[aria-pressed="true"]{transform:translateY(-7px);box-shadow:0 0 0 2px var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:.9rem 1.3rem;margin-top:1.1rem}
+  .legend span{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--muted)}
+  .legend i{width:13px;height:13px;border-radius:3px;flex:none}
+  .vol-detail{margin-top:1.3rem;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:1.2rem 1.3rem;min-height:92px}
+  .vol-detail .t{font-family:var(--display);font-weight:600;font-size:1.25rem}
+  .vol-detail .era{font-family:var(--label);text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:600;color:var(--accent2);margin-bottom:.35rem}
+  .vol-detail p{margin:.5rem 0 0;color:var(--muted);font-size:.98rem}
+
+  .finder{margin-top:1.8rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.6rem 1.4rem}
+  .search{display:flex;gap:.6rem;flex-wrap:wrap}
+  .search input{flex:1 1 220px;min-width:0;font-family:var(--body);font-size:1.05rem;padding:.72em .95em;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink)}
+  .search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .azindex{display:flex;flex-wrap:wrap;gap:4px;margin-top:1.1rem}
+  .azindex button{font-family:var(--label);font-weight:600;font-size:.84rem;width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:3px;cursor:pointer}
+  .azindex button:hover,.azindex button.on{background:var(--accent);color:#f5f1e8;border-color:var(--accent)}
+  .results{margin-top:1.2rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .res{background:var(--paper);padding:.85rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .res .nm{font-family:var(--display);font-weight:600;font-size:1.08rem}
+  .res .meta{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+  .res .meta b{color:var(--accent);font-weight:600}
+  .res .ask{font-family:var(--label);text-transform:uppercase;letter-spacing:.08em;font-size:.76rem;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:3px;padding:.35em .7em;cursor:pointer}
+  .empty{background:var(--paper);padding:1rem 1.1rem;color:var(--muted);font-size:.96rem}
+
+  .chart-card{margin-top:1.8rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.5rem 1.4rem}
+  .chart-card h4{font-size:1.1rem;margin-bottom:.2rem}
+  .chart-wrap{overflow-x:auto}
+  svg .bar{fill:var(--accent)}
+  svg .axis{fill:var(--muted);font-family:var(--label);font-size:11px;letter-spacing:.03em}
+  svg .grid{stroke:var(--line)}
+  .timeline{margin-top:2rem;border-left:2px solid var(--line)}
+  .ev{position:relative;padding:0 0 1.7rem 1.9rem}
+  .ev:last-child{padding-bottom:0}
+  .ev::before{content:"";position:absolute;left:-7px;top:.4rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--surface)}
+  .ev .y{font-family:var(--display);font-weight:900;font-size:1.35rem;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+  .ev h4{font-size:1.08rem;margin:.25rem 0 .2rem}
+  .ev p{color:var(--muted);font-size:.95rem;margin:0;max-width:62ch}
+
+  .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+  .theme{background:var(--paper);padding:1.6rem 1.5rem}
+  .theme .k{font-family:var(--label);font-weight:700;color:var(--accent2);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase}
+  .theme h4{font-size:1.3rem;margin:.5rem 0 .55rem}
+  .theme p{color:var(--muted);font-size:.96rem;margin:0}
+
+  .author{display:grid;grid-template-columns:116px 1fr;gap:1.7rem;align-items:start;margin-top:1.6rem}
+  .monogram{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),var(--accent2));font-family:var(--display);font-weight:900;font-size:2.5rem;color:#f5f1e8}
+
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-top:1.9rem}
+  .tier{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1.5rem 1.4rem;display:flex;flex-direction:column}
+  .tier.feat{border-color:var(--accent);box-shadow:0 10px 30px -18px var(--accent)}
+  .tier .nm{font-family:var(--label);text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--accent2);font-size:.9rem}
+  .tier h4{font-size:1.5rem;margin:.3rem 0 .6rem}
+  .tier p{color:var(--muted);font-size:.95rem;flex:1}
+  .tier .pick{margin-top:1.1rem;text-align:left}
+  .give-note{margin-top:1.5rem;background:var(--surface);border:1px dashed var(--line);border-radius:4px;padding:1.1rem 1.3rem;color:var(--muted);font-size:.95rem}
+  .sponsors{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.4rem}
+  .sponsor{flex:1 1 150px;min-width:130px;height:74px;border:1px dashed var(--line);border-radius:4px;display:grid;place-items:center;color:var(--muted);font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;text-align:center;padding:.4rem}
+
+  .formcard{margin-top:1.8rem;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.5rem}
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.35rem}
+  .field input,.field textarea,.field select{width:100%;font-family:var(--body);font-size:1.02rem;padding:.68em .9em;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink)}
+  .field textarea{min-height:120px;resize:vertical}
+  .formmsg{font-size:.95rem;margin-top:.6rem;min-height:1.2em}
+  .formmsg.ok{color:var(--ok)}
+  .formmsg.err{color:var(--err)}
+  .news{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+  .news input{flex:1 1 220px;min-width:0;font-family:var(--body);font-size:1.02rem;padding:.68em .9em;border:1.5px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink)}
+  .mailbox{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:.45rem .45rem .45rem 1rem}
+  .mailbox code{font-family:var(--body);font-size:1.02rem;color:var(--ink);user-select:all}
+  .copy{font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:.84rem;padding:.5em 1em;border:0;border-radius:3px;background:var(--accent);color:#f5f1e8;cursor:pointer}
+  .copy.ok{background:var(--accent2)}
+
+  footer{padding:2.4rem 0 2.8rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+  footer .m{font-family:var(--label);text-transform:uppercase;letter-spacing:.2em;font-weight:700;color:var(--ink)}
+  footer .disc{max-width:62ch;margin:.9rem auto 0;font-size:.84rem;opacity:.85}
+
+  @media (max-width:640px){
+    .stats .wrap{grid-template-columns:repeat(2,1fr)}
+    .author{grid-template-columns:1fr;gap:1.1rem}
+    .monogram{width:88px;height:88px;font-size:1.9rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono">HGL</span>Historia General de Lota</a>
+    <div class="navlinks">
+      <a href="#obra">La obra</a>
+      <a href="#biblioteca">Los 56 tomos</a>
+      <a href="#personas">Antepasados</a>
+      <a href="#cronologia">Cronología</a>
+      <a href="#ejes">Ejes</a>
+      <a href="#apoyar">Apoyar</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="themebtn" id="theme" type="button" title="Cambiar tema" aria-label="Cambiar entre modo claro y oscuro">◐</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Golfo de Arauco · Región del Biobío · Chile</div>
+    <h1>Historia General de Lota<span class="it">La tierra, la mina y la memoria del carbón</span></h1>
+    <p class="thesis">La crónica total de la primera ciudad industrial de Chile: doce años de investigación en fuentes primarias para reunir, por fin, la historia completa de Lota y de su gente.</p>
+    <div class="cta">
+      <a class="btn primary" href="#biblioteca">Recorrer la obra</a>
+      <a class="btn ghost" href="#personas">Busca a tus antepasados</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats band">
+  <div class="wrap">
+    <div class="stat"><div class="n">1.151</div><div class="l">Capítulos</div></div>
+    <div class="stat"><div class="n">56</div><div class="l">Volúmenes</div></div>
+    <div class="stat"><div class="n">≈9.800</div><div class="l">Fichas de personas</div></div>
+    <div class="stat"><div class="n">12</div><div class="l">Años de trabajo</div></div>
+  </div>
+</div>
+
+<section id="obra">
+  <div class="wrap narrow">
+    <div class="eyebrow">La obra</div>
+    <h2 class="section-h">Una ciudad contada desde sus propias fuentes</h2>
+    <hr class="rule">
+    <p class="lead">«Historia General de Lota» reúne, ordena y cruza lo que la ciudad dejó escrito de sí misma: la prensa de la cuenca del carbón, los registros de la Compañía, la memoria de los piques y el testimonio de quienes vivieron el auge y el silencio de las minas.</p>
+    <p>No es una semblanza de ocasión, sino un trabajo de archivo que persigue cada nombre, cada fecha y cada dato hasta su fuente primaria, y los devuelve verificados. Lo que no pudo confirmarse se declara como tal; nada se inventa. De esa disciplina nacen casi diez mil fichas de personas y una cronología continua que atraviesa más de un siglo de vida lotina.</p>
+  </div>
+</section>
+
+<section id="biblioteca" class="band">
+  <div class="wrap">
+    <div class="eyebrow">La biblioteca</div>
+    <h2 class="section-h">Cincuenta y seis volúmenes</h2>
+    <hr class="rule">
+    <p class="narrow" style="color:var(--muted);margin-top:-.4rem">Toca un lomo para ver a qué período de la historia de Lota corresponde. <span class="demo-tag">Vista de muestra · reemplazable por tu índice real</span></p>
+    <div class="shelf">
+      <div class="shelf-row" id="shelf" role="list" aria-label="Los 56 volúmenes de la obra"></div>
+      <div class="legend" id="legend"></div>
+      <div class="vol-detail" id="voldetail" aria-live="polite">
+        <div class="era">Elige un tomo</div>
+        <div class="t">La obra, tomo a tomo</div>
+        <p>Los 56 volúmenes recorren Lota desde sus orígenes en el golfo de Arauco hasta el cierre de las minas. Toca cualquier lomo del estante para asomarte a su época.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="personas">
+  <div class="wrap">
+    <div class="eyebrow">Índice onomástico</div>
+    <h2 class="section-h">Busca a tus antepasados</h2>
+    <hr class="rule">
+    <p class="narrow" style="color:var(--muted);margin-top:-.4rem">Casi diez mil personas quedaron documentadas en la obra. Escribe un apellido y descubre si tu familia aparece en la historia de Lota. <span class="demo-tag">Demostración con datos de ejemplo</span></p>
+    <div class="finder">
+      <form class="search" id="searchform">
+        <input id="q" type="text" placeholder="Escribe un apellido… (ej.: Sepúlveda)" autocomplete="off" aria-label="Buscar un apellido">
+        <button class="btn primary" type="submit">Buscar</button>
+      </form>
+      <div class="azindex" id="az" aria-label="Índice alfabético de apellidos"></div>
+      <div class="results" id="results"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cronologia" class="band">
+  <div class="wrap">
+    <div class="eyebrow">Cronología y prensa</div>
+    <h2 class="section-h">Un siglo y medio de archivo</h2>
+    <hr class="rule">
+    <div class="chart-card">
+      <h4>Ediciones de prensa revisadas, por década</h4>
+      <p style="color:var(--muted);font-size:.9rem;margin:.1rem 0 1rem">Prensa de la cuenca del carbón, 1834–1952. <span class="demo-tag">Avance de muestra</span></p>
+      <div class="chart-wrap"><svg id="chart" role="img" aria-label="Gráfico de ediciones de prensa revisadas por década"></svg></div>
+    </div>
+    <div class="timeline narrow">
+      <div class="ev"><div class="y">1852</div><h4>Comienza el carbón</h4><p>Matías Cousiño inicia la explotación sistemática del carbón de Lota y enciende el motor industrial de la ciudad.</p></div>
+      <div class="ev"><div class="y">1867</div><h4>Nace Baldomero Lillo</h4><p>En Lota nace el escritor que llevará la vida de los mineros a la literatura chilena.</p></div>
+      <div class="ev"><div class="y">1897</div><h4>Chivilingo</h4><p>Entra en servicio la primera central hidroeléctrica del país, construida para las minas de Lota.</p></div>
+      <div class="ev"><div class="y">1904</div><h4>«Sub Terra»</h4><p>Baldomero Lillo publica sus cuentos del carbón; el pique de Lota entra en la memoria nacional.</p></div>
+      <div class="ev"><div class="y">1997</div><h4>Se cierran las minas</h4><p>Termina la era del carbón en Lota. Empieza el tiempo de preservar y contar lo que fue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ejes">
+  <div class="wrap">
+    <div class="eyebrow">Los ejes</div>
+    <h2 class="section-h">De qué trata Lota</h2>
+    <hr class="rule">
+    <div class="themes">
+      <div class="theme"><div class="k">El carbón</div><h4>El reino bajo el mar</h4><p>Los piques que se adentraban kilómetros bajo el Golfo de Arauco y la cultura minera que dio a la ciudad su carácter.</p></div>
+      <div class="theme"><div class="k">Los Cousiño</div><h4>Matías, Luis e Isidora</h4><p>La dinastía que levantó la industria del carbón y, con Isidora Goyenechea, el Parque de Lota sobre el acantilado.</p></div>
+      <div class="theme"><div class="k">1897</div><h4>Chivilingo</h4><p>La primera central hidroeléctrica de Chile, hoy monumento nacional y símbolo de la modernidad temprana de la ciudad.</p></div>
+      <div class="theme"><div class="k">Baldomero Lillo</div><h4>«Sub Terra»</h4><p>El escritor nacido en Lota que convirtió el chiflón del diablo y la vida del minero en literatura.</p></div>
+      <div class="theme"><div class="k">El pueblo</div><h4>Pabellones y oficios</h4><p>Las compañías de bomberos, las sociedades de socorros, las escuelas y las familias que hicieron ciudad.</p></div>
+      <div class="theme"><div class="k">1997</div><h4>El cierre de las minas</h4><p>El fin de un siglo y medio de carbón, y la pregunta de cómo se cuida la memoria de lo que fue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="autor" class="band">
+  <div class="wrap narrow">
+    <div class="eyebrow">El autor</div>
+    <h2 class="section-h">Quién escribe esta historia</h2>
+    <hr class="rule">
+    <div class="author">
+      <div class="monogram" aria-hidden="true">FM</div>
+      <div>
+        <p><strong>Franco Martínez Muñoz</strong> es lotino e ingeniero. Dedicó doce años a reconstruir la historia de su ciudad desde las fuentes: prensa de época, archivos de la Compañía, registros oficiales y la palabra de quienes la vivieron.</p>
+        <p>Su método es simple y exigente: no eliminar nada, no inventar nada y seguir cada dato hasta donde pueda probarse. De ese trabajo de orfebrería documental nace esta obra, pensada para que Lota tenga, por fin, su historia general escrita con rigor y con cariño.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apoyar">
+  <div class="wrap">
+    <div class="eyebrow">Apoya la obra</div>
+    <h2 class="section-h">Hagamos que Lota tenga su historia</h2>
+    <hr class="rule">
+    <p class="narrow" style="color:var(--muted);margin-top:-.4rem">Editar, digitalizar e imprimir una obra de esta escala es un esfuerzo enorme. Puedes ser parte de que llegue a Lota y al mundo.</p>
+    <div class="tiers">
+      <div class="tier"><div class="nm">Amigo de Lota</div><h4>Aporte libre</h4><p>Un aporte voluntario del monto que quieras para sostener la investigación y la edición.</p><button class="btn ghost pick" type="button" data-motivo="aporte">Quiero aportar</button></div>
+      <div class="tier feat"><div class="nm">Padrino de un tomo</div><h4>Apadrina</h4><p>Patrocina la edición de uno de los 56 volúmenes y figura en sus créditos como parte de su historia.</p><button class="btn primary pick" type="button" data-motivo="padrino">Apadrinar un tomo</button></div>
+      <div class="tier"><div class="nm">Mecenas / empresa</div><h4>Auspicia</h4><p>Suma a tu empresa o institución al proyecto, con visibilidad en el sitio y en la obra.</p><button class="btn ghost pick" type="button" data-motivo="auspicio">Ser auspiciador</button></div>
+    </div>
+    <div class="give-note">Los aportes se destinan a la investigación, la digitalización de la prensa y la edición e impresión de la obra. Al escribir, te indico las vías de aporte disponibles y recibes un agradecimiento (puedes figurar o no en los créditos, como prefieras).</div>
+    <h3 style="font-size:1.3rem;margin:2.3rem 0 0">Quienes ya apoyan</h3>
+    <hr class="rule">
+    <div class="sponsors" aria-label="Espacio para auspiciadores">
+      <div class="sponsor">Tu empresa aquí</div>
+      <div class="sponsor">Tu institución aquí</div>
+      <div class="sponsor">Tu nombre aquí</div>
+      <div class="sponsor">Espacio de auspicio</div>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-top:1rem"><span class="demo-tag">Vitrina de muestra</span> &nbsp;Aquí aparecerán los logos y nombres de quienes apoyen la obra.</p>
+  </div>
+</section>
+
+<section id="contacto" class="band">
+  <div class="wrap narrow">
+    <div class="eyebrow">Contacto y memoria</div>
+    <h2 class="section-h">Escríbele al proyecto</h2>
+    <hr class="rule">
+    <p style="color:var(--muted);margin-top:-.4rem">¿Tienes fotos, cartas, nombres o recuerdos de Lota? ¿Quieres apoyar la obra o encontraste tu apellido en el índice? Cuéntame.</p>
+    <div class="formcard">
+      <form id="memoryform">
+        <div class="field"><label for="nm">Nombre</label><input id="nm" type="text" autocomplete="name" placeholder="Tu nombre"></div>
+        <div class="field"><label for="em">Correo</label><input id="em" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.cl"></div>
+        <div class="field"><label for="motivo">Motivo</label>
+          <select id="motivo">
+            <option value="contacto">Mensaje general</option>
+            <option value="memoria">Aporte de memoria (foto, carta, relato)</option>
+            <option value="aporte">Quiero aportar (Amigo de Lota)</option>
+            <option value="padrino">Apadrinar un tomo</option>
+            <option value="auspicio">Ser auspiciador (empresa / institución)</option>
+            <option value="apellido">Encontré un apellido</option>
+          </select>
+        </div>
+        <div class="field"><label for="ms">Tu mensaje o aporte</label><textarea id="ms" placeholder="Un apellido, un recuerdo, una foto que quieras compartir, o cómo te gustaría apoyar la obra…"></textarea></div>
+        <button class="btn primary" id="sendbtn" type="submit">Enviar</button>
+        <div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <h3 style="font-size:1.2rem;margin:2.2rem 0 0">Boletín de la obra</h3>
+    <p style="color:var(--muted);margin:.4rem 0 0">Avances, hallazgos de archivo y novedades, de vez en cuando. Sin spam.</p>
+    <form class="news" id="newsform">
+      <input id="news-em" type="email" placeholder="tucorreo@ejemplo.cl" aria-label="Correo para el boletín">
+      <button class="btn primary" id="newsbtn" type="submit">Suscribirme</button>
+    </form>
+    <div class="formmsg" id="newsmsg" role="status" aria-live="polite"></div>
+
+    <p style="color:var(--muted);margin-top:1.6rem">O escribe directamente a:</p>
+    <div class="mailbox">
+      <code id="mail">historiageneraldelota@gmail.com</code>
+      <button class="copy" id="copy" type="button">Copiar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="m">Historia General de Lota</div>
+    <p style="margin:.6rem 0 0">Golfo de Arauco · Región del Biobío · Chile — Franco Martínez Muñoz</p>
+    <p class="disc">El estante de volúmenes, el buscador de apellidos y el gráfico de prensa usan datos de ejemplo mientras incorporamos la información real de la obra. Los formularios de contacto y boletín sí funcionan y llegan al proyecto.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* ======= CONFIG SUPABASE ======= */
+  var SB_URL="https://nsjvqbbtimjtkfcqsdxp.supabase.co";
+  var SB_KEY="sb_publishable_elLPlAksh8_OfLycPM6AAg_Bkm0d4ix";
+  var sb=null;
+  try{ if(window.supabase&&window.supabase.createClient){ sb=window.supabase.createClient(SB_URL,SB_KEY); } }catch(e){}
+
+  /* ======= TEMA ======= */
+  var tbtn=document.getElementById('theme');
+  function cur(){var a=document.documentElement.getAttribute('data-theme');if(a)return a;return window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}
+  try{var saved=localStorage.getItem('hgl-theme');if(saved)document.documentElement.setAttribute('data-theme',saved);}catch(e){}
+  if(tbtn)tbtn.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('hgl-theme',n);}catch(e){}});
+
+  /* ======= ESTANTE 56 TOMOS ======= */
+  var eras=[
+    {k:'e1',name:'Orígenes y territorio',from:1,to:6,txt:'Los primeros tiempos del golfo de Arauco: la tierra, el mar y su gente antes del carbón.'},
+    {k:'e2',name:'El carbón y los Cousiño',from:7,to:16,txt:'La llegada de la minería del carbón y el impulso de Matías y Luis Cousiño a la ciudad.'},
+    {k:'e3',name:'Auge industrial',from:17,to:26,txt:'La expansión de las minas, el ferrocarril y Chivilingo, la primera hidroeléctrica de Chile (1897).'},
+    {k:'e4',name:'Ciudad y sociedad',from:27,to:38,txt:'Los pabellones, las instituciones, las escuelas y la vida social de una ciudad que crecía.'},
+    {k:'e5',name:'Trabajo, prensa y cultura',from:39,to:50,txt:'El mundo del trabajo, la prensa de la cuenca del carbón y la vida cultural de Lota.'},
+    {k:'e6',name:'Memoria y cierre',from:51,to:56,txt:'El siglo XX, los grandes cambios y el cierre de las minas de Lota en 1997.'}
+  ];
+  function roman(n){var m=[["M",1000],["CM",900],["D",500],["CD",400],["C",100],["XC",90],["L",50],["XL",40],["X",10],["IX",9],["V",5],["IV",4],["I",1]],r="";m.forEach(function(p){while(n>=p[1]){r+=p[0];n-=p[1];}});return r;}
+  function eraOf(n){for(var i=0;i<eras.length;i++)if(n>=eras[i].from&&n<=eras[i].to)return eras[i];return eras[0];}
+  var shelf=document.getElementById('shelf'),detail=document.getElementById('voldetail'),legend=document.getElementById('legend');
+  var heights=[110,96,120,104,92,116,100,108,118,98];
+  if(shelf){
+    for(var n=1;n<=56;n++){(function(num){
+      var e=eraOf(num);
+      var b=document.createElement('button');
+      b.className='spine';b.setAttribute('role','listitem');b.setAttribute('aria-pressed','false');
+      b.style.background='var(--'+e.k+')';b.style.height=heights[num%heights.length]+'px';
+      b.textContent=roman(num);b.setAttribute('aria-label','Tomo '+roman(num)+' · '+e.name);
+      b.addEventListener('click',function(){
+        var all=shelf.querySelectorAll('.spine[aria-pressed="true"]');
+        for(var j=0;j<all.length;j++)all[j].setAttribute('aria-pressed','false');
+        b.setAttribute('aria-pressed','true');
+        detail.innerHTML='<div class="era">'+e.name+'</div><div class="t">Tomo '+roman(num)+'</div><p>'+e.txt+'</p><p style="font-size:.86rem;opacity:.8">Materia y capítulos exactos: por confirmar con el índice real de la obra.</p>';
+      });
+      shelf.appendChild(b);
+    })(n);}
+    eras.forEach(function(e){var s=document.createElement('span');s.innerHTML='<i style="background:var(--'+e.k+')"></i>'+e.name+' (tomos '+roman(e.from)+'–'+roman(e.to)+')';legend.appendChild(s);});
+  }
+
+  /* ======= BUSCA A TUS ANTEPASADOS (muestra) ======= */
+  var sample=[["Sepúlveda",58],["González",71],["Fuentes",44],["Muñoz",63],["Martínez",39],["Sanhueza",47],["Vásquez",33],["Riquelme",29],["Lagos",26],["Carrasco",41],["Fernández",37],["Soto",52],["Garrido",24],["Cid",18],["Pino",21],["Vera",28],["Henríquez",22],["Saavedra",31],["Parra",19],["Burgos",23],["Inostroza",17],["Cousiño",9],["Goyenechea",6],["Lillo",11],["Molina",34],["Jara",27],["Pérez",45],["Quezada",20],["Rebolledo",25],["Ulloa",16]].sort(function(a,b){return a[0].localeCompare(b[0],'es');});
+  var q=document.getElementById('q'),results=document.getElementById('results'),az=document.getElementById('az'),sform=document.getElementById('searchform');
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function render(list,label){
+    results.innerHTML='';
+    if(!list.length){results.innerHTML='<div class="empty">No hay apellidos de ejemplo'+(label?' en «'+label+'»':'')+'. En el índice real de la obra hay cerca de 9.800 personas: escríbenos y revisamos el apellido que buscas.</div>';return;}
+    list.forEach(function(r){
+      var d=document.createElement('div');d.className='res';
+      d.innerHTML='<span class="nm">'+r[0]+'</span><span class="meta"><b>'+r[1]+'</b> fichas · varios tomos</span>';
+      var btn=document.createElement('button');btn.className='ask';btn.type='button';btn.textContent='Pedir esta ficha';
+      btn.addEventListener('click',function(){askSurname(r[0]);});
+      d.appendChild(btn);results.appendChild(d);
+    });
+  }
+  function doSearch(term){var t=norm(term);if(!t){render(sample.slice(0,8),'');return;}render(sample.filter(function(r){return norm(r[0]).indexOf(t)===0;}),term);}
+  if(sform)sform.addEventListener('submit',function(ev){ev.preventDefault();doSearch(q.value);});
+  if(q)q.addEventListener('input',function(){doSearch(q.value);var on=az.querySelectorAll('button.on');for(var i=0;i<on.length;i++)on[i].classList.remove('on');});
+  if(az)'ABCDEFGHIJLMNOPQRSTUVZ'.split('').forEach(function(L){var b=document.createElement('button');b.type='button';b.textContent=L;b.addEventListener('click',function(){var on=az.querySelectorAll('button.on');for(var i=0;i<on.length;i++)on[i].classList.remove('on');b.classList.add('on');if(q)q.value='';render(sample.filter(function(r){return norm(r[0]).indexOf(norm(L))===0;}),L);});az.appendChild(b);});
+  render(sample.slice(0,8),'');
+  function askSurname(ap){
+    var mt=document.getElementById('motivo');if(mt)mt.value='apellido';
+    var ms=document.getElementById('ms');if(ms)ms.value='Me gustaría saber si mi familia aparece en la obra. Apellido: '+ap+'.';
+    document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+    var nm=document.getElementById('nm');if(nm)setTimeout(function(){nm.focus();},400);
+  }
+
+  /* ======= GRÁFICO PRENSA POR DÉCADA (muestra) ======= */
+  var data=[["1834",3],["1840",6],["1850",10],["1860",14],["1870",22],["1880",35],["1890",48],["1900",66],["1910",72],["1920",80],["1930",64],["1940",52],["1950",30]];
+  var svg=document.getElementById('chart');
+  if(svg){var W=640,H=240,padL=30,padB=34,padT=12,padR=8,max=80,bw=(W-padL-padR)/data.length,parts='';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.style.minWidth='520px';
+    [0,20,40,60,80].forEach(function(g){var y=padT+(H-padT-padB)*(1-g/max);parts+='<line class="grid" x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'"/><text class="axis" x="'+(padL-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+g+'</text>';});
+    data.forEach(function(d,i){var h=(H-padT-padB)*(d[1]/max),x=padL+i*bw+bw*0.16,y=padT+(H-padT-padB)-h,w=bw*0.68;parts+='<rect class="bar" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1.5"><title>'+d[0]+'s: '+d[1]+' ediciones (muestra)</title></rect><text class="axis" x="'+(x+w/2).toFixed(1)+'" y="'+(H-padB+16)+'" text-anchor="middle">'+d[0].slice(2)+'</text>';});
+    svg.innerHTML=parts;
+  }
+
+  /* ======= BOTONES DE APOYO ======= */
+  document.querySelectorAll('.pick').forEach(function(btn){btn.addEventListener('click',function(){var mt=document.getElementById('motivo');if(mt)mt.value=btn.getAttribute('data-motivo');document.getElementById('contacto').scrollIntoView({behavior:'smooth'});var nm=document.getElementById('nm');if(nm)setTimeout(function(){nm.focus();},400);});});
+
+  /* ======= FORMULARIO DE CONTACTO ======= */
+  var mform=document.getElementById('memoryform'),fmsg=document.getElementById('formmsg'),sendbtn=document.getElementById('sendbtn');
+  function setMsg(el,txt,cls){el.textContent=txt;el.className='formmsg '+(cls||'');}
+  if(mform)mform.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nombre=document.getElementById('nm').value.trim();
+    var email=document.getElementById('em').value.trim();
+    var motivo=document.getElementById('motivo').value;
+    var mensaje=document.getElementById('ms').value.trim();
+    if(mensaje.length<2){setMsg(fmsg,'Escribe un mensaje antes de enviar.','err');return;}
+    if(!sb){setMsg(fmsg,'No se pudo conectar ahora. Escríbenos a historiageneraldelota@gmail.com.','err');return;}
+    sendbtn.disabled=true;setMsg(fmsg,'Enviando…','');
+    sb.from('mensajes').insert({nombre:nombre||null,email:email||null,motivo:motivo,mensaje:mensaje}).then(function(r){
+      sendbtn.disabled=false;
+      if(r&&r.error){setMsg(fmsg,'No se pudo enviar. Intenta de nuevo o escríbenos a historiageneraldelota@gmail.com.','err');}
+      else{setMsg(fmsg,'¡Gracias! Tu mensaje llegó al proyecto. Te responderemos pronto.','ok');mform.reset();}
+    },function(){sendbtn.disabled=false;setMsg(fmsg,'No se pudo enviar. Escríbenos a historiageneraldelota@gmail.com.','err');});
+  });
+
+  /* ======= BOLETÍN ======= */
+  var nform=document.getElementById('newsform'),nmsg=document.getElementById('newsmsg'),newsbtn=document.getElementById('newsbtn');
+  if(nform)nform.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var email=document.getElementById('news-em').value.trim();
+    if(email.indexOf('@')<1){setMsg(nmsg,'Escribe un correo válido.','err');return;}
+    if(!sb){setMsg(nmsg,'No se pudo conectar ahora. Intenta más tarde.','err');return;}
+    newsbtn.disabled=true;setMsg(nmsg,'Suscribiendo…','');
+    sb.from('suscriptores').insert({email:email}).then(function(r){
+      newsbtn.disabled=false;
+      if(r&&r.error){ if((r.error.code==='23505')||/duplicate|unique/i.test(r.error.message||'')){setMsg(nmsg,'Ese correo ya estaba suscrito. ¡Gracias!','ok');nform.reset();} else {setMsg(nmsg,'No se pudo suscribir. Intenta de nuevo.','err');} }
+      else{setMsg(nmsg,'¡Listo! Quedaste suscrito al boletín.','ok');nform.reset();}
+    },function(){newsbtn.disabled=false;setMsg(nmsg,'No se pudo suscribir. Intenta de nuevo.','err');});
+  });
+
+  /* ======= COPIAR CORREO ======= */
+  var cbtn=document.getElementById('copy'),mail=document.getElementById('mail');
+  if(cbtn)cbtn.addEventListener('click',function(){var txt=(mail&&mail.textContent||'').trim();
+    function done(){cbtn.textContent='¡Copiado!';cbtn.classList.add('ok');setTimeout(function(){cbtn.textContent='Copiar';cbtn.classList.remove('ok');},1800);}
+    function sel(){try{var r=document.createRange();r.selectNodeContents(mail);var s=window.getSelection();s.removeAllRanges();s.addRange(r);done();}catch(_){}}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,sel);}else{sel();}}catch(e){sel();}
+  });
+})();
+</script>
+</body>
+</html>
