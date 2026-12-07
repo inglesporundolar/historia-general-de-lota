@@ -229,6 +229,26 @@
   .capdet .cm{font-family:var(--label);text-transform:uppercase;letter-spacing:.08em;font-size:.74rem;color:var(--gold);margin-bottom:.2rem}
   .sharemini{display:inline-block;font-family:var(--label);text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;color:var(--accent);border:1px solid var(--line);background:transparent;border-radius:3px;padding:.28em .6em;cursor:pointer;margin-top:.5rem}
   .sharemini:hover{border-color:var(--accent);background:var(--soft)}
+  .reader{position:fixed;inset:0;z-index:1000;background:var(--paper);display:none;overflow-y:auto}
+  .reader.on{display:block}
+  .reader-bar{position:sticky;top:0;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.6rem;padding:.6rem max(18px,env(safe-area-inset-left,0px));z-index:2}
+  .reader-bar .rt{font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;color:var(--muted);font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reader-bar button{font-family:var(--label);text-transform:uppercase;letter-spacing:.07em;font-size:.76rem;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:4px;padding:.4em .75em;cursor:pointer;white-space:nowrap}
+  .reader-bar button:disabled{opacity:.4;cursor:default}
+  .reader-body{max-width:40rem;margin:0 auto;padding:2.4rem max(22px,env(safe-area-inset-left,0px)) 5rem}
+  .reader-body .vol{font-family:var(--label);text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;color:var(--gold);font-weight:600}
+  .reader-body h2{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4vw,2.4rem);margin:.4rem 0 1.2rem;line-height:1.12}
+  .reader-body .orn{text-align:center;color:var(--gold);margin:0 0 1.6rem;letter-spacing:.3em;font-size:1.1rem}
+  .reader-body p{font-size:1.14rem;line-height:1.82;margin:0 0 1.15rem;text-align:justify;hyphens:auto}
+  .reader-body p:first-of-type::first-letter{float:left;font-family:var(--display);font-weight:900;font-size:3.4em;line-height:.78;padding:.06em .12em 0 0;color:var(--accent)}
+  .reader-foot{display:flex;justify-content:space-between;gap:1rem;margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
+  .reader-load{text-align:center;padding:4rem 1rem;color:var(--muted)}
+  .rprog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0}
+  .capchips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+  .capchip{font-family:var(--label);text-transform:uppercase;letter-spacing:.05em;font-size:.68rem;color:var(--gold);border:1px solid var(--line);background:transparent;border-radius:3px;padding:.28em .55em;cursor:pointer}
+  .capchip:hover{border-color:var(--gold);background:var(--soft)}
+  .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--paper);padding:.6em 1em;z-index:999;border-radius:0 0 4px 0}
+  .skip:focus{left:0}
 
   .formcard{margin-top:1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.6rem}
   .field{margin-bottom:1rem}.field label{display:block;font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.35rem}
@@ -308,7 +328,8 @@
     <div class="vol-detail" id="voldetail"><div class="era">Elige un volumen</div><div class="t">La obra, volumen a volumen</div><p>Toca cualquier lomo para ver su título real.</p></div></div>
   <div class="figrow"><div data-fig="img1"></div><div data-fig="img11"></div></div>
   <h3 style="font-size:1.3rem;margin:2.2rem 0 0">Los 17 Libros</h3><hr class="rule"><div id="libros"></div>
-  <h3 style="font-size:1.3rem;margin:2.4rem 0 0" id="capitulos">Explora los 1.163 capítulos</h3><hr class="rule">
+  <h3 style="font-size:1.3rem;margin:2.4rem 0 0" id="capitulos">Lee la obra · 1.163 capítulos</h3><hr class="rule">
+  <p class="narrow muted" style="margin-top:-.6rem">Busca un tema o un nombre y <strong>toca cualquier capítulo para leerlo completo</strong>, con maquetación de libro.</p>
   <div class="card"><input id="cap-q" class="inp" type="text" placeholder="Buscar en los capítulos… (ej.: Chivilingo, huelga, Isidora)"><div class="count" id="cap-count"></div><div class="results scroll" id="cap-results"></div><div class="capdet" id="capdet"></div></div>
   <h3 style="font-size:1.3rem;margin:2.4rem 0 0">Un capítulo de muestra</h3><hr class="rule">
   <div class="sample" id="sample"><div class="st">Fragmento de la obra</div><h4 id="sample-title">—</h4><div id="sample-body"></div></div>
@@ -471,6 +492,16 @@
 
 <div class="lightbox" id="lightbox"><span class="x">×</span><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
 <button class="toTop" id="toTop" type="button" aria-label="Volver arriba">↑</button>
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="reader-bar">
+    <button id="r-prev" type="button">‹ Anterior</button>
+    <span class="rt" id="r-top">Lectura</span>
+    <button id="r-next" type="button">Siguiente ›</button>
+    <button id="r-close" type="button" aria-label="Cerrar">✕ Cerrar</button>
+  </div>
+  <div class="reader-body" id="reader-body"></div>
+  <div class="rprog" id="rprog"></div>
+</div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"Historia General de Lota","inLanguage":"es","bookFormat":"https://schema.org/Hardcover","about":["Lota","Historia de Chile","Minería del carbón","Golfo de Arauco","Patrimonio UNESCO"],"author":{"@type":"Person","name":"Franco Martínez Muñoz","jobTitle":"Investigador e ingeniero","nationality":"Chilena"},"description":"La crónica total de la primera ciudad industrial de Chile: 17 Libros, 56 volúmenes, 1.163 capítulos y más de 14.000 personas documentadas."}
@@ -486,7 +517,9 @@
   function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
   function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function $(id){return document.getElementById(id);}
+  function capChips(desc){var m=(desc||'').match(/caps?\.\s*([\d\s,\.\-–]+)/i);if(!m)return '';var nums=m[1].split(/[^\d]+/).map(function(x){return parseInt(x,10);}).filter(function(n){return n>0&&n<=1200;});var seen={},uniq=[];nums.forEach(function(n){if(!seen[n]){seen[n]=1;uniq.push(n);}});uniq=uniq.slice(0,6);if(!uniq.length)return '';return '<div class="capchips">'+uniq.map(function(n){return '<button class="capchip" type="button" data-cap="'+n+'">Leer cap. '+n+'</button>';}).join('')+'</div>';}
   var IMG={}; (window.IMG||[]).forEach(function(o){IMG[o.k]=o;});
+  var CAPS=[],CAPMAP={},CAPNUMS=[],TEXTOS=null;
 
   /* LIGHTBOX */
   var lb=$('lightbox'),lbimg=$('lbimg'),lbcap=$('lbcap');
@@ -546,6 +579,7 @@
     vols.forEach(function(x,idx){var b=document.createElement('button');b.className='spine';b.setAttribute('role','listitem');b.setAttribute('aria-pressed','false');b.style.background=hue(x.li);b.style.height=(70+Math.round(70*(x.v.caps||1)/mc))+'px';b.textContent=idx+1;b.setAttribute('aria-label',x.v.titulo);b.addEventListener('click',function(){shelf.querySelectorAll('.spine[aria-pressed="true"]').forEach(function(s){s.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');detail.innerHTML='<div class="era">'+esc(x.lib.num+' · '+x.lib.titulo)+'</div><div class="t">'+esc((x.v.num?x.v.num+' — ':'')+x.v.titulo)+'</div><p>'+(x.v.caps||0)+' capítulos en este volumen.</p>';});shelf.appendChild(b);});
     var cont=$('libros');D.estructura.forEach(function(lib){var d=document.createElement('details');d.className='libro';var vh=lib.volumenes.map(function(v){return '<div><span class="vn">'+esc(v.num||'')+'</span> '+esc(v.titulo)+' · <span class="muted">'+(v.caps||0)+' cap.</span></div>';}).join('');d.innerHTML='<summary><span class="ln">'+esc(lib.num)+'</span><span class="lt">'+esc(lib.titulo)+'</span></summary><div class="vols">'+(vh||'')+'</div>';cont.appendChild(d);});
     var caps=D.capitulos,cq=$('cap-q'),cres=$('cap-results'),cc=$('cap-count');
+    CAPS=caps;caps.forEach(function(c){if(c[0]!=null)CAPMAP[c[0]]={t:c[1],v:c[2]};});CAPNUMS=caps.map(function(c){return c[0];}).filter(function(n){return n!=null;});
     function rCaps(list,q){cc.textContent=q?(list.length+' con «'+q+'»'):(caps.length+' capítulos — escribe para filtrar');cres.innerHTML=list.slice(0,80).map(function(c){return '<div class="cap"><span class="cn">'+(c[0]||'')+'</span><span><span>'+esc(c[1])+'</span><span class="cv">'+esc(c[2]||'')+'</span></span></div>';}).join('')||'<div class="empty">Sin resultados.</div>';if(list.length>80)cres.innerHTML+='<div class="empty">… y '+(list.length-80)+' más.</div>';}
     function dCaps(q){var t=norm(q);if(!t){rCaps(caps.slice(0,60),'');return;}rCaps(caps.filter(function(c){return norm(c[1]+' '+(c[2]||'')).indexOf(t)>=0;}),q);}
     if(cq)cq.addEventListener('input',function(){dCaps(cq.value);});dCaps('');
@@ -560,7 +594,7 @@
   var PER=null,perShown=0,perList=[],doPer=function(){};
   function ensurePersonas(){if(PER)return;fetch('./personas.json').then(function(r){return r.json();}).then(function(a){PER=a;initPer();}).catch(function(){$('per-results').innerHTML='<div class="empty">No se pudo cargar el índice. Recarga la página.</div>';});}
   function initPer(){var pq=$('per-q'),pres=$('per-results'),pc=$('per-count'),az=$('az'),moreb=$('per-more');function sur(n){return (n||'').split(',')[0].trim();}
-    function page(reset){if(reset)perShown=0;if(!perList.length){pres.innerHTML='<div class="empty">No encontramos ese apellido entre las '+PER.length.toLocaleString('es-CL')+' entradas. Escríbenos y lo revisamos.</div>';moreb.style.display='none';return;}var sl=perList.slice(perShown,perShown+60);if(perShown===0)pres.innerHTML='';pres.insertAdjacentHTML('beforeend',sl.map(function(p){return '<div class="res"><div class="nm">'+esc(p[0])+'</div>'+(p[1]?'<div class="d">'+esc(p[1])+'</div>':'')+'<button class="sharemini" type="button" data-ap="'+esc((p[0]||'').split(',')[0].trim())+'">Compartir hallazgo</button></div>';}).join(''));perShown+=sl.length;moreb.style.display=perShown<perList.length?'block':'none';}
+    function page(reset){if(reset)perShown=0;if(!perList.length){pres.innerHTML='<div class="empty">No encontramos ese apellido entre las '+PER.length.toLocaleString('es-CL')+' entradas. Escríbenos y lo revisamos.</div>';moreb.style.display='none';return;}var sl=perList.slice(perShown,perShown+60);if(perShown===0)pres.innerHTML='';pres.insertAdjacentHTML('beforeend',sl.map(function(p){return '<div class="res"><div class="nm">'+esc(p[0])+'</div>'+(p[1]?'<div class="d">'+esc(p[1])+'</div>':'')+capChips(p[1])+'<button class="sharemini" type="button" data-ap="'+esc((p[0]||'').split(',')[0].trim())+'">Compartir hallazgo</button></div>';}).join(''));perShown+=sl.length;moreb.style.display=perShown<perList.length?'block':'none';}
     function set(list,lb){perList=list;pc.textContent=lb?(list.length.toLocaleString('es-CL')+' resultado'+(list.length===1?'':'s')):(PER.length.toLocaleString('es-CL')+' personas — escribe un apellido');page(true);}
     doPer=function(q){var t=norm(q);if(!t){set(PER.slice(0,60),'');pc.textContent=PER.length.toLocaleString('es-CL')+' personas — escribe un apellido';return;}set(PER.filter(function(p){return norm(p[0]).indexOf(t)>=0;}),q);};
     if(pq)pq.addEventListener('input',function(){doPer(pq.value);az.querySelectorAll('button.on').forEach(function(b){b.classList.remove('on');});});
@@ -615,12 +649,20 @@
   /* ANTI-SPAM (honeypot) */
   try{document.querySelectorAll('form').forEach(function(f){var h=document.createElement('input');h.className='hp';h.tabIndex=-1;h.setAttribute('autocomplete','off');h.setAttribute('aria-hidden','true');f.appendChild(h);});
   document.addEventListener('submit',function(e){var h=e.target.querySelector&&e.target.querySelector('.hp');if(h&&h.value){e.preventDefault();e.stopImmediatePropagation();}},true);}catch(e){}
-  /* DETALLE DE CAPÍTULO */
-  var cres2=$('cap-results'),capdet=$('capdet');
-  if(cres2&&capdet)cres2.addEventListener('click',function(e){var el=e.target.closest('.cap');if(!el)return;var n=((el.querySelector('.cn')||{}).textContent||'').trim();var cv=((el.querySelector('.cv')||{}).textContent||'').trim();var tt='';var spans=el.querySelectorAll('span');if(spans[2])tt=(spans[2].textContent||'').trim();capdet.innerHTML='<div class="cm">Capítulo '+esc(n)+(cv?' · '+esc(cv):'')+'</div><div class="ct">'+esc(tt)+'</div><p class="muted" style="margin:.4rem 0 0;font-size:.92rem">Este capítulo forma parte de «Historia General de Lota». El texto completo se encuentra en la obra.</p>';capdet.classList.add('on');capdet.scrollIntoView({behavior:'smooth',block:'nearest'});});
+  /* LECTOR DE LA OBRA (texto completo) */
+  var reader=$('reader'),rbody=$('reader-body');
+  function ensureTextos(){return TEXTOS?Promise.resolve(TEXTOS):fetch('./capitulos_texto.json').then(function(r){return r.json();}).then(function(j){TEXTOS=j;return j;});}
+  function openReader(num){if(!reader)return;reader.classList.add('on');reader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';rbody.innerHTML='<div class="reader-load"><span class="spin"></span>Cargando la obra… (la primera vez puede tardar unos segundos)</div>';reader.scrollTop=0;ensureTextos().then(function(){renderReader(num);},function(){rbody.innerHTML='<div class="reader-load">No se pudo cargar el texto. Intenta de nuevo.</div>';});}
+  function renderReader(num){var meta=CAPMAP[num]||{},txt=(TEXTOS&&TEXTOS[num])||'';var paras=txt?txt.split('\n\n').map(function(x){return '<p>'+esc(x)+'</p>';}).join(''):'<p class="muted">Este capítulo no tiene texto disponible.</p>';rbody.innerHTML='<div class="vol">'+esc(meta.v||'')+'</div><h2>'+num+'. '+esc(meta.t||'')+'</h2><div class="orn">✦</div>'+paras+'<div class="reader-foot"><button id="r-p2" type="button">‹ Capítulo anterior</button><button id="r-n2" type="button">Capítulo siguiente ›</button></div>';reader.scrollTop=0;var i=CAPNUMS.indexOf(num);function nav(dl){var j=i+dl;if(j>=0&&j<CAPNUMS.length)renderReader(CAPNUMS[j]);}var tp=$('r-top');if(tp)tp.textContent='Capítulo '+num;[['r-p2',-1],['r-n2',1],['r-prev',-1],['r-next',1]].forEach(function(b){var el=$(b[0]);if(el){el.disabled=(b[1]<0?i<=0:i>=CAPNUMS.length-1);el.onclick=function(){nav(b[1]);};}});}
+  function closeReader(){if(reader){reader.classList.remove('on');reader.setAttribute('aria-hidden','true');document.body.style.overflow='';}}
+  var rc=$('r-close');if(rc)rc.addEventListener('click',closeReader);
+  document.addEventListener('keydown',function(e){if(reader&&reader.classList.contains('on')){if(e.key==='Escape')closeReader();else if(e.key==='ArrowRight'){var n=$('r-n2');if(n&&!n.disabled)n.click();}else if(e.key==='ArrowLeft'){var pp=$('r-p2');if(pp&&!pp.disabled)pp.click();}}});
+  if(reader)reader.addEventListener('scroll',function(){var rp=$('rprog');if(!rp)return;var h=reader.scrollHeight-reader.clientHeight;rp.style.width=(h>0?Math.min(100,reader.scrollTop/h*100):0)+'%';});
+  var cres2=$('cap-results');
+  if(cres2)cres2.addEventListener('click',function(e){var el=e.target.closest('.cap');if(!el)return;var n=parseInt(((el.querySelector('.cn')||{}).textContent||'').trim(),10);if(n)openReader(n);});
   /* COMPARTIR HALLAZGO */
   var pres2=$('per-results');
-  if(pres2)pres2.addEventListener('click',function(e){var b=e.target.closest('.sharemini');if(!b)return;var ap=b.getAttribute('data-ap')||'';var t=encodeURIComponent('Encontré el apellido '+ap+' en la Historia General de Lota. Busca a tus antepasados:');var u=encodeURIComponent(SITE);window.open('https://wa.me/?text='+t+'%20'+u,'_blank','noopener');});
+  if(pres2)pres2.addEventListener('click',function(e){var cc=e.target.closest('.capchip');if(cc){var cn=parseInt(cc.getAttribute('data-cap'),10);if(cn)openReader(cn);return;}var b=e.target.closest('.sharemini');if(!b)return;var ap=b.getAttribute('data-ap')||'';var t=encodeURIComponent('Encontré el apellido '+ap+' en la Historia General de Lota. Busca a tus antepasados:');var u=encodeURIComponent(SITE);window.open('https://wa.me/?text='+t+'%20'+u,'_blank','noopener');});
 
   showView(location.hash.slice(1)||'inicio');
 })();
