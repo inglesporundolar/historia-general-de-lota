@@ -249,6 +249,27 @@
   .capchip:hover{border-color:var(--gold);background:var(--soft)}
   .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--paper);padding:.6em 1em;z-index:999;border-radius:0 0 4px 0}
   .skip:focus{left:0}
+  .gsearch{position:fixed;inset:0;z-index:1100;background:rgba(10,8,5,.6);backdrop-filter:blur(3px);display:none;padding:8vh 16px 16px}
+  .gsearch.on{display:block}
+  .gsbox{max-width:680px;margin:0 auto;background:var(--raise);border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden}
+  .gsbox input{width:100%;border:0;border-bottom:1px solid var(--line);padding:1.05em 1.2em;font-family:var(--body);font-size:1.12rem;background:transparent;color:var(--ink)}
+  .gsbox input:focus{outline:none}
+  .gsres{max-height:62vh;overflow-y:auto}
+  .gsgroup{font-family:var(--label);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--gold);font-weight:700;padding:.7rem 1.2rem .3rem;background:var(--surface)}
+  .gsitem{padding:.6rem 1.2rem;cursor:pointer;border-top:1px solid var(--line)}
+  .gsitem:hover{background:var(--soft)}
+  .gsitem .t{font-weight:600} .gsitem .s{color:var(--muted);font-size:.85rem}
+  .gshint{padding:1.4rem 1.2rem;color:var(--muted);font-size:.9rem;text-align:center}
+  .crochip{display:inline-block;margin-left:.5rem;padding:.12rem .55rem;font-family:var(--label);font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--gold);background:transparent;border:1px solid var(--gold);border-radius:999px;cursor:pointer;vertical-align:middle;transition:all .15s}
+  .crochip:hover{background:var(--gold);color:var(--coal)}
+  .agr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+  .agr .ag{background:var(--raise);padding:1.1rem 1.2rem;border-left:3px solid var(--teal)}
+  .agr .ag .r{font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;color:var(--teal);font-weight:700}
+  .agr .ag .n{font-size:1.05rem;margin-top:.25rem}
+  .evt{margin-top:1rem;display:flex;flex-direction:column;gap:.7rem}
+  .evt .e{display:flex;gap:1rem;align-items:baseline;background:var(--raise);padding:.8rem 1.1rem}
+  .evt .e .dt{font-family:var(--label);font-weight:700;color:var(--gold);font-size:.8rem;white-space:nowrap;min-width:5.5rem}
+  .evt .e .ti{color:var(--muted)}
 
   .formcard{margin-top:1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.6rem}
   .field{margin-bottom:1rem}.field label{display:block;font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.35rem}
@@ -276,7 +297,7 @@
   <div class="wrap">
     <a class="brand" data-go="inicio"><span class="mono">HGL</span>Historia General de Lota</a>
     <div class="navlinks" id="navlinks">
-      <a data-go="inicio">Inicio</a><a data-go="obra">La obra</a><a data-go="personas">Antepasados</a><a data-go="lugares">Lugares</a><a data-go="cronologia">Cronología</a><a data-go="atlas">Atlas</a><a data-go="comunidad">Comunidad</a><a data-go="unesco">UNESCO</a><a data-go="apoyar">Apoyar</a><a data-go="contacto">Contacto</a>
+      <a data-go="inicio">Inicio</a><a id="navbuscar" style="cursor:pointer">Buscar</a><a data-go="obra">La obra</a><a data-go="personas">Antepasados</a><a data-go="lugares">Lugares</a><a data-go="cronologia">Cronología</a><a data-go="atlas">Atlas</a><a data-go="comunidad">Comunidad</a><a data-go="unesco">UNESCO</a><a data-go="apoyar">Apoyar</a><a data-go="contacto">Contacto</a>
     </div>
     <button class="themebtn" id="theme" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
   </div>
@@ -408,6 +429,27 @@
     <div class="field"><label for="g-file">Archivo (opcional): árbol, foto o documento — máx. 25 MB</label><input id="g-file" type="file" accept="image/*,.pdf,.doc,.docx,.txt,.ged"></div>
     <button class="btn primary" id="g-btn" type="submit">Enviar mi aporte genealógico</button><div class="formmsg" id="g-msg" role="status" aria-live="polite"></div>
   </form></div>
+
+  <hr class="rule" style="margin-top:3rem">
+  <div class="eyebrow">Quienes hacen posible esta obra</div><h3 class="section-h" style="font-size:1.6rem">Agradecimientos</h3>
+  <p class="lead" style="margin-top:.4rem">La <em>Historia General de Lota</em> es un trabajo colectivo. A quienes han abierto sus archivos, su memoria y sus álbumes familiares, nuestro reconocimiento.</p>
+  <div class="agr">
+    <div class="ag"><div class="r">Investigación y autoría</div><div class="n">Franco Martínez Muñoz</div></div>
+    <div class="ag"><div class="r">Memoria viva</div><div class="n">Las familias lotinas que aportan testimonios y fotografías</div></div>
+    <div class="ag"><div class="r">Archivos</div><div class="n">Vecinos, descendientes y colaboradores del Carbón</div></div>
+    <div class="ag"><div class="r">Comunidad</div><div class="n">Cada persona que deja su testimonio y sube su historia</div></div>
+  </div>
+  <p class="note" style="margin-top:1rem;color:var(--muted);font-size:.9rem">¿Aportaste material y quieres figurar aquí con tu nombre? Escríbenos a <strong>historiageneraldelota@gmail.com</strong>.</p>
+
+  <hr class="rule" style="margin-top:3rem">
+  <div class="eyebrow">Agenda</div><h3 class="section-h" style="font-size:1.6rem">Eventos y presentaciones</h3>
+  <p class="lead" style="margin-top:.4rem">Encuentros, lanzamientos y actividades en torno a la obra y al patrimonio de Lota.</p>
+  <div class="evt">
+    <div class="e"><span class="dt">Próximamente</span><span class="ti">Presentación oficial de la <em>Historia General de Lota</em> — fecha y lugar por confirmar.</span></div>
+    <div class="e"><span class="dt">En curso</span><span class="ti">Convocatoria permanente a la comunidad: aporta fotos, documentos y testimonios desde esta página.</span></div>
+    <div class="e"><span class="dt">En preparación</span><span class="ti">Expediente de postulación del paisaje minero de Lota ante la UNESCO.</span></div>
+  </div>
+  <p class="note" style="margin-top:1rem;color:var(--muted);font-size:.9rem">¿Quieres organizar una charla o presentación en tu escuela, junta de vecinos o institución? Contáctanos y coordinamos.</p>
 </section></div>
 
 <!-- UNESCO -->
@@ -502,6 +544,7 @@
   <div class="reader-body" id="reader-body"></div>
   <div class="rprog" id="rprog"></div>
 </div>
+<div class="gsearch" id="gsearch"><div class="gsbox"><input id="gs-q" type="search" placeholder="Buscar en toda la obra: personas, capítulos, lugares, fechas…" aria-label="Buscar en todo el sitio"><div class="gsres" id="gs-res"><div class="gshint">Escribe para buscar en los 1.163 capítulos, las 14.052 personas, los lugares y la cronología.</div></div></div></div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"Historia General de Lota","inLanguage":"es","bookFormat":"https://schema.org/Hardcover","about":["Lota","Historia de Chile","Minería del carbón","Golfo de Arauco","Patrimonio UNESCO"],"author":{"@type":"Person","name":"Franco Martínez Muñoz","jobTitle":"Investigador e ingeniero","nationality":"Chilena"},"description":"La crónica total de la primera ciudad industrial de Chile: 17 Libros, 56 volúmenes, 1.163 capítulos y más de 14.000 personas documentadas."}
@@ -606,7 +649,7 @@
   /* LUGARES + CRONO (desde datos.json) */
   var LUG=null,CRO=null;
   function initLug(){if(!LUG)return;var q=$('lug-q'),res=$('lug-results'),c=$('lug-count');function r(list,lb){c.textContent=lb?(list.length+' resultado'+(list.length===1?'':'s')):(LUG.length+' lugares — escribe para filtrar');res.innerHTML=list.slice(0,120).map(function(p){return '<div class="res"><div class="nm">'+esc(p[0])+'</div>'+(p[1]?'<div class="d">'+esc(p[1])+'</div>':'')+'</div>';}).join('')||'<div class="empty">Sin resultados.</div>';if(list.length>120)res.innerHTML+='<div class="empty">… y '+(list.length-120)+' más.</div>';}function d(q2){var t=norm(q2);if(!t){r(LUG.slice(0,60),'');return;}r(LUG.filter(function(p){return norm(p[0]+' '+(p[1]||'')).indexOf(t)>=0;}),q2);}if(q&&!q.dataset.b){q.dataset.b=1;q.addEventListener('input',function(){d(q.value);});}d('');}
-  function initCro(){if(!CRO)return;var q=$('cro-q'),res=$('cro-results'),c=$('cro-count');function yr(s){var m=s.match(/\b(1[5-9]\d\d|20\d\d)\b/);return m?m[1]:'';}function r(list,lb){c.textContent=lb?(list.length+' resultado'+(list.length===1?'':'s')):(CRO.length+' hechos fechados — escribe para filtrar');res.innerHTML=list.slice(0,150).map(function(s){var y=yr(s),t=y?s.replace(y,'').replace(/^[\s—–-]+/,''):s;return '<div class="crono-item"><span class="yy">'+(y||'·')+'</span><span>'+esc(t)+'</span></div>';}).join('')||'<div class="empty">Sin resultados.</div>';if(list.length>150)res.innerHTML+='<div class="empty">… y '+(list.length-150)+' más.</div>';}function d(q2){var t=norm(q2);if(!t){r(CRO.slice(0,80),'');return;}r(CRO.filter(function(s){return norm(s).indexOf(t)>=0;}),q2);}if(q&&!q.dataset.b){q.dataset.b=1;q.addEventListener('input',function(){d(q.value);});}d('');}
+  function initCro(){if(!CRO)return;var q=$('cro-q'),res=$('cro-results'),c=$('cro-count');function yr(s){var m=s.match(/\b(1[5-9]\d\d|20\d\d)\b/);return m?m[1]:'';}function r(list,lb){c.textContent=lb?(list.length+' resultado'+(list.length===1?'':'s')):(CRO.length+' hechos fechados — escribe para filtrar');res.innerHTML=list.slice(0,150).map(function(s){var y=yr(s),t=y?s.replace(y,'').replace(/^[\s—–-]+/,''):s;var cm=s.match(/\[(\d+)[a-z]?\]/);var chip=cm?' <button class="crochip" data-n="'+cm[1]+'" title="Abrir el capítulo en el lector">Leer cap. '+cm[1]+'</button>':'';t=t.replace(/\s*\[(\d+)[a-z]?\]/g,'');return '<div class="crono-item"><span class="yy">'+(y||'·')+'</span><span>'+esc(t)+chip+'</span></div>';}).join('')||'<div class="empty">Sin resultados.</div>';if(list.length>150)res.innerHTML+='<div class="empty">… y '+(list.length-150)+' más.</div>';}function d(q2){var t=norm(q2);if(!t){r(CRO.slice(0,80),'');return;}r(CRO.filter(function(s){return norm(s).indexOf(t)>=0;}),q2);}if(q&&!q.dataset.b){q.dataset.b=1;q.addEventListener('input',function(){d(q.value);});}if(res&&!res.dataset.b){res.dataset.b=1;res.addEventListener('click',function(e){var b=e.target.closest('.crochip');if(b)openReader(parseInt(b.getAttribute('data-n'),10));});}d('');}
 
   /* DONAR: copiar datos */
   document.querySelectorAll('.bc').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy')||'';try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v);}catch(e){}var o=b.textContent;b.textContent='¡Copiado!';setTimeout(function(){b.textContent=o;},1500);});});
@@ -645,7 +688,30 @@
   /* VOLVER ARRIBA */
   var toTop=$('toTop');window.addEventListener('scroll',function(){if(toTop)toTop.classList.toggle('on',window.scrollY>600);});if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
   /* ATAJO "/" PARA BUSCAR */
-  document.addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea|select/i.test(e.target.tagName||'')){var act=document.querySelector('.view.active');var inp=act&&act.querySelector('input[type=text],input:not([type]),input[type=search]');if(inp){e.preventDefault();inp.focus();}}});
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea|select/i.test(e.target.tagName||'')){e.preventDefault();openSearch();}});
+  /* BUSCADOR GLOBAL */
+  var gs=$('gsearch'),gsq=$('gs-q'),gsr=$('gs-res');
+  function openSearch(){if(!gs)return;gs.classList.add('on');try{ensurePersonas();}catch(e){}setTimeout(function(){if(gsq)gsq.focus();},50);}
+  function closeSearch(){if(gs)gs.classList.remove('on');}
+  var nb=$('navbuscar');if(nb)nb.addEventListener('click',function(e){e.preventDefault();openSearch();});
+  if(gs)gs.addEventListener('click',function(e){if(e.target===gs)closeSearch();});
+  document.addEventListener('keydown',function(e){if(gs&&gs.classList.contains('on')&&e.key==='Escape')closeSearch();});
+  function gsDo(q){var t=norm(q);if(!gsr)return;if(!t){gsr.innerHTML='<div class="gshint">Escribe para buscar en los 1.163 capítulos, las 14.052 personas, los lugares y la cronología.</div>';return;}var html='';
+    var cap=(CAPS||[]).filter(function(c){return c[1]&&norm(c[1]).indexOf(t)>=0;}).slice(0,6);
+    if(cap.length)html+='<div class="gsgroup">Capítulos</div>'+cap.map(function(c){return '<div class="gsitem" data-act="cap" data-n="'+c[0]+'"><div class="t">'+c[0]+'. '+esc(c[1])+'</div><div class="s">'+esc(c[2]||'')+'</div></div>';}).join('');
+    if(PER){var pe=PER.filter(function(p){return norm(p[0]).indexOf(t)>=0;}).slice(0,6);if(pe.length)html+='<div class="gsgroup">Personas</div>'+pe.map(function(p){return '<div class="gsitem" data-act="per" data-q="'+esc((p[0]||'').split(',')[0].trim())+'"><div class="t">'+esc(p[0])+'</div><div class="s">'+esc((p[1]||'').slice(0,90))+'</div></div>';}).join('');}
+    if(LUG){var lu=LUG.filter(function(p){return norm(p[0]).indexOf(t)>=0;}).slice(0,5);if(lu.length)html+='<div class="gsgroup">Lugares</div>'+lu.map(function(p){return '<div class="gsitem" data-act="lug"><div class="t">'+esc(p[0])+'</div><div class="s">'+esc((p[1]||'').slice(0,90))+'</div></div>';}).join('');}
+    if(CRO){var cr=CRO.filter(function(s){return norm(s).indexOf(t)>=0;}).slice(0,5);if(cr.length)html+='<div class="gsgroup">Cronología</div>'+cr.map(function(s){var m=s.match(/\[(\d+)[a-z]?\]/);return '<div class="gsitem"'+(m?' data-act="cap" data-n="'+m[1]+'"':'')+'><div class="t">'+esc(s.slice(0,120))+'</div></div>';}).join('');}
+    var im=(window.IMG||[]).filter(function(o){return norm(o.cap).indexOf(t)>=0;}).slice(0,4);
+    if(im.length)html+='<div class="gsgroup">Láminas</div>'+im.map(function(o){return '<div class="gsitem" data-act="img" data-k="'+o.k+'"><div class="t">'+esc(o.cap)+'</div></div>';}).join('');
+    gsr.innerHTML=html||'<div class="gshint">Sin resultados para «'+esc(q)+'».</div>';}
+  if(gsq)gsq.addEventListener('input',function(){gsDo(gsq.value);});
+  if(gsr)gsr.addEventListener('click',function(e){var it=e.target.closest('.gsitem');if(!it)return;var act=it.getAttribute('data-act');closeSearch();
+    if(act==='cap'){openReader(parseInt(it.getAttribute('data-n'),10));}
+    else if(act==='per'){go('personas');var pq=$('per-q');if(pq){pq.value=it.getAttribute('data-q');setTimeout(function(){if(typeof doPer==='function')doPer(pq.value);},100);}}
+    else if(act==='lug'){go('lugares');}
+    else if(act==='img'){go('atlas');var o=IMG[it.getAttribute('data-k')];if(o)setTimeout(function(){openLB(o.src,o.cap);},120);}
+  });
   /* ANTI-SPAM (honeypot) */
   try{document.querySelectorAll('form').forEach(function(f){var h=document.createElement('input');h.className='hp';h.tabIndex=-1;h.setAttribute('autocomplete','off');h.setAttribute('aria-hidden','true');f.appendChild(h);});
   document.addEventListener('submit',function(e){var h=e.target.querySelector&&e.target.querySelector('.hp');if(h&&h.value){e.preventDefault();e.stopImmediatePropagation();}},true);}catch(e){}
