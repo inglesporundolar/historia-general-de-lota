@@ -270,6 +270,22 @@
   .evt .e{display:flex;gap:1rem;align-items:baseline;background:var(--raise);padding:.8rem 1.1rem}
   .evt .e .dt{font-family:var(--label);font-weight:700;color:var(--gold);font-size:.8rem;white-space:nowrap;min-width:5.5rem}
   .evt .e .ti{color:var(--muted)}
+  .decviz{display:flex;align-items:flex-end;gap:5px;margin-top:1.2rem;min-height:170px;padding:0 .2rem;overflow-x:auto}
+  .decbar{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.35rem;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+  .decbar .bar{width:100%;max-width:38px;background:linear-gradient(var(--teal),color-mix(in srgb,var(--teal) 55%,var(--coal)));border-radius:3px 3px 0 0;transition:filter .15s;min-height:4px}
+  .decbar:hover .bar,.decbar[aria-pressed="true"] .bar{filter:brightness(1.25)}
+  .decbar[aria-pressed="true"] .bar{background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 55%,var(--coal)))}
+  .decbar .dl{font-family:var(--label);font-size:.66rem;font-weight:700;letter-spacing:.02em;color:var(--muted);transform:rotate(-30deg);white-space:nowrap}
+  .decbar .dc{font-size:.66rem;color:var(--gold);font-weight:700}
+  .rmeta{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:center;margin:.3rem 0 .2rem;font-family:var(--label);font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .rmeta .rshare{margin-left:auto;padding:.2rem .7rem;border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;cursor:pointer;font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .rmeta .rshare:hover{background:var(--gold);color:var(--coal)}
+  .rxref{margin:1.4rem 0 .4rem;padding:1rem 1.1rem;background:var(--raise);border-left:3px solid var(--teal)}
+  .rxref .xh{font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:.5rem}
+  .rxref .xg{display:flex;flex-wrap:wrap;gap:.4rem}
+  .xchip{padding:.18rem .6rem;font-size:.82rem;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);cursor:pointer;font-family:inherit}
+  .xchip:hover{border-color:var(--gold);color:var(--gold)}
+  .xchip .xn{color:var(--muted);font-size:.74rem;margin-left:.25rem}
 
   .formcard{margin-top:1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.6rem}
   .field{margin-bottom:1rem}.field label{display:block;font-family:var(--label);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.35rem}
@@ -392,6 +408,9 @@
     <div class="ev"><div class="y">1997</div><h4>Cierran las minas</h4><p>Termina un siglo y medio de carbón.</p></div>
   </div>
   <div class="figrow"><div data-fig="img12"></div><div data-fig="img13"></div></div>
+  <h3 style="font-size:1.3rem;margin:2.4rem 0 0">La historia por décadas</h3><hr class="rule">
+  <p class="narrow muted" style="margin-top:-.6rem">Densidad de hechos documentados por década, a lo largo de siglo y medio. Toca una barra para leer esos años.</p>
+  <div class="decviz" id="cro-decades" role="list" aria-label="Hechos por década"></div>
   <h3 style="font-size:1.3rem;margin:2.4rem 0 0">El índice cronológico completo</h3><hr class="rule">
   <p class="narrow muted" style="margin-top:-.6rem">1.173 hechos fechados. Escribe un año o un tema para filtrar.</p>
   <div class="card"><input id="cro-q" class="inp" type="text" placeholder="Buscar… (ej.: 1897, huelga, naufragio)"><div class="count" id="cro-count"></div><div class="results scroll" id="cro-results"></div></div>
@@ -627,7 +646,7 @@
     function dCaps(q){var t=norm(q);if(!t){rCaps(caps.slice(0,60),'');return;}rCaps(caps.filter(function(c){return norm(c[1]+' '+(c[2]||'')).indexOf(t)>=0;}),q);}
     if(cq)cq.addEventListener('input',function(){dCaps(cq.value);});dCaps('');
     if(D.muestra){$('sample-title').textContent=D.muestra.titulo;$('sample-body').innerHTML=D.muestra.parrafos.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'<p class="cont">[…] El capítulo continúa en la obra.</p>';}
-    var heat=$('heat'),freq=D.apellidos_freq||[];
+    var heat=$('heat'),freq=D.apellidos_freq||[];APEF=freq;
     if(heat&&freq.length){var cs=freq.map(function(f){return f[1];}),mn=Math.min.apply(null,cs),mx=Math.max.apply(null,cs);freq.forEach(function(f){var t=(f[1]-mn)/Math.max(1,mx-mn);var b=document.createElement('button');b.className='heatt';b.style.background='hsl('+(172-160*t).toFixed(0)+','+(42+28*t).toFixed(0)+'%,'+(46-6*t).toFixed(0)+'%)';b.style.fontSize=(0.82+1.5*Math.sqrt(t)).toFixed(2)+'rem';b.textContent=f[0];b.title=f[0]+': '+f[1]+' menciones';b.addEventListener('click',function(){go('personas');var pq=$('per-q');if(pq){pq.value=f[0];setTimeout(function(){doPer(f[0]);},60);}});heat.appendChild(b);});}
     // lugares + crono vienen en datos.json
     LUG=D.lugares||[];CRO=D.crono||[];initLug();initCro();
@@ -647,9 +666,18 @@
   }
 
   /* LUGARES + CRONO (desde datos.json) */
-  var LUG=null,CRO=null;
+  var LUG=null,CRO=null,APEF=[];
   function initLug(){if(!LUG)return;var q=$('lug-q'),res=$('lug-results'),c=$('lug-count');function r(list,lb){c.textContent=lb?(list.length+' resultado'+(list.length===1?'':'s')):(LUG.length+' lugares — escribe para filtrar');res.innerHTML=list.slice(0,120).map(function(p){return '<div class="res"><div class="nm">'+esc(p[0])+'</div>'+(p[1]?'<div class="d">'+esc(p[1])+'</div>':'')+'</div>';}).join('')||'<div class="empty">Sin resultados.</div>';if(list.length>120)res.innerHTML+='<div class="empty">… y '+(list.length-120)+' más.</div>';}function d(q2){var t=norm(q2);if(!t){r(LUG.slice(0,60),'');return;}r(LUG.filter(function(p){return norm(p[0]+' '+(p[1]||'')).indexOf(t)>=0;}),q2);}if(q&&!q.dataset.b){q.dataset.b=1;q.addEventListener('input',function(){d(q.value);});}d('');}
-  function initCro(){if(!CRO)return;var q=$('cro-q'),res=$('cro-results'),c=$('cro-count');function yr(s){var m=s.match(/\b(1[5-9]\d\d|20\d\d)\b/);return m?m[1]:'';}function r(list,lb){c.textContent=lb?(list.length+' resultado'+(list.length===1?'':'s')):(CRO.length+' hechos fechados — escribe para filtrar');res.innerHTML=list.slice(0,150).map(function(s){var y=yr(s),t=y?s.replace(y,'').replace(/^[\s—–-]+/,''):s;var cm=s.match(/\[(\d+)[a-z]?\]/);var chip=cm?' <button class="crochip" data-n="'+cm[1]+'" title="Abrir el capítulo en el lector">Leer cap. '+cm[1]+'</button>':'';t=t.replace(/\s*\[(\d+)[a-z]?\]/g,'');return '<div class="crono-item"><span class="yy">'+(y||'·')+'</span><span>'+esc(t)+chip+'</span></div>';}).join('')||'<div class="empty">Sin resultados.</div>';if(list.length>150)res.innerHTML+='<div class="empty">… y '+(list.length-150)+' más.</div>';}function d(q2){var t=norm(q2);if(!t){r(CRO.slice(0,80),'');return;}r(CRO.filter(function(s){return norm(s).indexOf(t)>=0;}),q2);}if(q&&!q.dataset.b){q.dataset.b=1;q.addEventListener('input',function(){d(q.value);});}if(res&&!res.dataset.b){res.dataset.b=1;res.addEventListener('click',function(e){var b=e.target.closest('.crochip');if(b)openReader(parseInt(b.getAttribute('data-n'),10));});}d('');}
+  function croRow(s,yr){var y=yr(s),t=y?s.replace(String(y),'').replace(/^[\s—–-]+/,''):s;var cm=s.match(/\[(\d+)[a-z]?\]/);var chip=cm?' <button class="crochip" data-n="'+cm[1]+'" title="Abrir el capítulo en el lector">Leer cap. '+cm[1]+'</button>':'';t=t.replace(/\s*\[(\d+)[a-z]?\]/g,'');return '<div class="crono-item"><span class="yy">'+(y||'·')+'</span><span>'+esc(t)+chip+'</span></div>';}
+  function initCro(){if(!CRO)return;var q=$('cro-q'),res=$('cro-results'),c=$('cro-count'),dv=$('cro-decades');function yr(s){var m=s.match(/\b(1[5-9]\d\d|20\d\d)\b/);return m?parseInt(m[1],10):0;}
+    function r(list,lb){c.textContent=lb?(list.length+' resultado'+(list.length===1?'':'s')):(CRO.length+' hechos fechados — escribe para filtrar');res.innerHTML=list.slice(0,150).map(function(s){return croRow(s,yr);}).join('')||'<div class="empty">Sin resultados.</div>';if(list.length>150)res.innerHTML+='<div class="empty">… y '+(list.length-150)+' más.</div>';}
+    function clearDec(){if(dv)dv.querySelectorAll('[aria-pressed="true"]').forEach(function(x){x.setAttribute('aria-pressed','false');});}
+    function d(q2){var t=norm(q2);clearDec();if(!t){r(CRO.slice(0,80),'');return;}r(CRO.filter(function(s){return norm(s).indexOf(t)>=0;}),q2);}
+    if(dv&&!dv.dataset.b){dv.dataset.b=1;var buckets={};CRO.forEach(function(s){var y=yr(s);if(!y)return;var dec=Math.floor(y/10)*10;buckets[dec]=(buckets[dec]||0)+1;});var decs=Object.keys(buckets).map(Number).sort(function(a,b){return a-b;});if(decs.length){var lo=decs[0],hi=decs[decs.length-1],mx=Math.max.apply(null,decs.map(function(k){return buckets[k];}));for(var dd2=lo;dd2<=hi;dd2+=10){var n2=buckets[dd2]||0;var b=document.createElement('button');b.className='decbar';b.setAttribute('role','listitem');b.setAttribute('aria-pressed','false');b.setAttribute('data-dec',dd2);b.setAttribute('aria-label',dd2+'s: '+n2+' hechos');b.innerHTML='<span class="dc">'+(n2||'')+'</span><span class="bar" style="height:'+(n2?Math.max(6,Math.round(150*n2/mx)):2)+'px"></span><span class="dl">'+dd2+'</span>';dv.appendChild(b);}
+      dv.addEventListener('click',function(e){var b=e.target.closest('.decbar');if(!b)return;var dec=parseInt(b.getAttribute('data-dec'),10);var on=b.getAttribute('aria-pressed')==='true';clearDec();if(on){d('');return;}b.setAttribute('aria-pressed','true');if(q)q.value='';var list=CRO.filter(function(s){var y=yr(s);return y>=dec&&y<dec+10;});c.textContent=dec+'–'+(dec+9)+' · '+list.length+' hecho'+(list.length===1?'':'s')+' (toca otra vez para ver todo)';res.innerHTML=list.map(function(s){return croRow(s,yr);}).join('')||'<div class="empty">Sin hechos en esa década.</div>';try{res.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(_){}});}}
+    if(q&&!q.dataset.b){q.dataset.b=1;q.addEventListener('input',function(){d(q.value);});}
+    if(res&&!res.dataset.b){res.dataset.b=1;res.addEventListener('click',function(e){var b=e.target.closest('.crochip');if(b)openReader(parseInt(b.getAttribute('data-n'),10));});}
+    d('');}
 
   /* DONAR: copiar datos */
   document.querySelectorAll('.bc').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy')||'';try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v);}catch(e){}var o=b.textContent;b.textContent='¡Copiado!';setTimeout(function(){b.textContent=o;},1500);});});
@@ -716,10 +744,26 @@
   try{document.querySelectorAll('form').forEach(function(f){var h=document.createElement('input');h.className='hp';h.tabIndex=-1;h.setAttribute('autocomplete','off');h.setAttribute('aria-hidden','true');f.appendChild(h);});
   document.addEventListener('submit',function(e){var h=e.target.querySelector&&e.target.querySelector('.hp');if(h&&h.value){e.preventDefault();e.stopImmediatePropagation();}},true);}catch(e){}
   /* LECTOR DE LA OBRA (texto completo) */
-  var reader=$('reader'),rbody=$('reader-body');
+  var reader=$('reader'),rbody=$('reader-body'),rCur=0,rCurMeta={};
   function ensureTextos(){return TEXTOS?Promise.resolve(TEXTOS):fetch('./capitulos_texto.json').then(function(r){return r.json();}).then(function(j){TEXTOS=j;return j;});}
   function openReader(num){if(!reader)return;reader.classList.add('on');reader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';rbody.innerHTML='<div class="reader-load"><span class="spin"></span>Cargando la obra… (la primera vez puede tardar unos segundos)</div>';reader.scrollTop=0;ensureTextos().then(function(){renderReader(num);},function(){rbody.innerHTML='<div class="reader-load">No se pudo cargar el texto. Intenta de nuevo.</div>';});}
-  function renderReader(num){var meta=CAPMAP[num]||{},txt=(TEXTOS&&TEXTOS[num])||'';var paras=txt?txt.split('\n\n').map(function(x){return '<p>'+esc(x)+'</p>';}).join(''):'<p class="muted">Este capítulo no tiene texto disponible.</p>';rbody.innerHTML='<div class="vol">'+esc(meta.v||'')+'</div><h2>'+num+'. '+esc(meta.t||'')+'</h2><div class="orn">✦</div>'+paras+'<div class="reader-foot"><button id="r-p2" type="button">‹ Capítulo anterior</button><button id="r-n2" type="button">Capítulo siguiente ›</button></div>';reader.scrollTop=0;var i=CAPNUMS.indexOf(num);function nav(dl){var j=i+dl;if(j>=0&&j<CAPNUMS.length)renderReader(CAPNUMS[j]);}var tp=$('r-top');if(tp)tp.textContent='Capítulo '+num;[['r-p2',-1],['r-n2',1],['r-prev',-1],['r-next',1]].forEach(function(b){var el=$(b[0]);if(el){el.disabled=(b[1]<0?i<=0:i>=CAPNUMS.length-1);el.onclick=function(){nav(b[1]);};}});}
+  function capXref(txt){if(!txt)return '';var nt=norm(txt),out=[];
+    try{(APEF||[]).forEach(function(f){var sn=norm(f[0]);if(sn.length<3)return;var re=new RegExp('\\b'+sn.replace(/[.*+?^${}()|[\]\\]/g,'')+'\\b','g');var m=nt.match(re);if(m)out.push({t:f[0],n:m.length,k:'per'});});}catch(e){}
+    out.sort(function(a,b){return b.n-a.n;});var per=out.slice(0,14);
+    var lug=[];if(LUG){LUG.forEach(function(p){var ln=norm(p[0]);if(ln.length<4)return;if(nt.indexOf(ln)>=0)lug.push(p[0]);});}lug=lug.sort(function(a,b){return b.length-a.length;}).slice(0,10);
+    var h='';
+    if(per.length)h+='<div class="rxref"><div class="xh">Apellidos en este capítulo</div><div class="xg">'+per.map(function(o){return '<button class="xchip" data-per="'+esc(o.t)+'">'+esc(o.t)+'<span class="xn">×'+o.n+'</span></button>';}).join('')+'</div></div>';
+    if(lug.length)h+='<div class="rxref"><div class="xh">Lugares mencionados</div><div class="xg">'+lug.map(function(s){return '<button class="xchip" data-lug="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div></div>';
+    return h;}
+  function renderReader(num){var meta=CAPMAP[num]||{},txt=(TEXTOS&&TEXTOS[num])||'';rCur=num;rCurMeta=meta;var paras=txt?txt.split('\n\n').map(function(x){return '<p>'+esc(x)+'</p>';}).join(''):'<p class="muted">Este capítulo no tiene texto disponible.</p>';
+    var i=CAPNUMS.indexOf(num);var words=txt?txt.split(/\s+/).filter(Boolean).length:0;var mins=Math.max(1,Math.round(words/200));
+    var metabar='<div class="rmeta"><span>Capítulo '+(i>=0?(i+1):num)+' de '+CAPNUMS.length+'</span>'+(words?'<span>'+words.toLocaleString('es-CL')+' palabras · ~'+mins+' min de lectura</span>':'')+'<button class="rshare" id="r-share" type="button">Compartir</button></div>';
+    rbody.innerHTML='<div class="vol">'+esc(meta.v||'')+'</div><h2>'+num+'. '+esc(meta.t||'')+'</h2>'+metabar+'<div class="orn">✦</div>'+paras+capXref(txt)+'<div class="reader-foot"><button id="r-p2" type="button">‹ Capítulo anterior</button><button id="r-n2" type="button">Capítulo siguiente ›</button></div>';reader.scrollTop=0;function nav(dl){var j=i+dl;if(j>=0&&j<CAPNUMS.length)renderReader(CAPNUMS[j]);}var tp=$('r-top');if(tp)tp.textContent='Capítulo '+num;[['r-p2',-1],['r-n2',1],['r-prev',-1],['r-next',1]].forEach(function(b){var el=$(b[0]);if(el){el.disabled=(b[1]<0?i<=0:i>=CAPNUMS.length-1);el.onclick=function(){nav(b[1]);};}});}
+  if(rbody)rbody.addEventListener('click',function(e){
+    var pc=e.target.closest('[data-per]');if(pc){closeReader();go('personas');ensurePersonas();var pq=$('per-q');if(pq){pq.value=pc.getAttribute('data-per');setTimeout(function(){if(typeof doPer==='function')doPer(pq.value);},120);}return;}
+    var lc=e.target.closest('[data-lug]');if(lc){closeReader();go('lugares');var lq=$('lug-q');if(lq){lq.value=lc.getAttribute('data-lug');setTimeout(function(){lq.dispatchEvent(new Event('input'));},80);}return;}
+    var sh=e.target.closest('#r-share');if(sh){var ti='«'+(rCurMeta.t||('Capítulo '+rCur))+'» — Historia General de Lota';var url=SITE;if(navigator.share){navigator.share({title:ti,url:url}).catch(function(){});}else{var w='https://wa.me/?text='+encodeURIComponent(ti+' '+url);window.open(w,'_blank','noopener');}return;}
+  });
   function closeReader(){if(reader){reader.classList.remove('on');reader.setAttribute('aria-hidden','true');document.body.style.overflow='';}}
   var rc=$('r-close');if(rc)rc.addEventListener('click',closeReader);
   document.addEventListener('keydown',function(e){if(reader&&reader.classList.contains('on')){if(e.key==='Escape')closeReader();else if(e.key==='ArrowRight'){var n=$('r-n2');if(n&&!n.disabled)n.click();}else if(e.key==='ArrowLeft'){var pp=$('r-p2');if(pp&&!pp.disabled)pp.click();}}});
